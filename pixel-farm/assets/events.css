@@ -1,0 +1,22 @@
+/* weather, merchant and chick chase (events.js) */
+#clock { cursor:pointer; }
+#clock:focus-visible { outline:3px solid #4b98ba; outline-offset:2px; }
+#hunt { position:absolute; left:50%; top:4.4rem; transform:translateX(-50%); z-index:10; padding:.35rem 1.1rem; font-size:1.25rem; font-weight:800; white-space:pre; pointer-events:none; font-variant-numeric:tabular-nums; }
+#hunt.late { background:var(--bad); }
+body.slim #hunt { top:7rem; }
+body.hunting :is(#side, #foot, #tray, #hint, .f4rx-wrap) { display:none !important; }
+body.mini #hunt { display:none !important; }
+.evr { display:flex; align-items:center; gap:.6rem; min-height:3.4rem; padding:.4rem .6rem; margin-bottom:.4rem; border-radius:.8rem; background:var(--card); }
+.evr.on { background:var(--ok); }
+.evr > i { font-style:normal; font-size:1.8rem; line-height:2.4rem; flex:none; width:2.5rem; text-align:center; }
+.evr > img { width:2.6rem; height:2.6rem; flex:none; }
+.evr > span { flex:none; font-weight:800; font-variant-numeric:tabular-nums; }
+.evr .btn { flex:none; white-space:nowrap; padding:.4rem .7rem; }
+.evt { flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25; }
+.evt small { color:var(--soft); font-size:.8rem; }
+.evn { display:grid; grid-template-columns:repeat(4, 1fr); gap:.4rem; margin-bottom:.8rem; text-align:center; }
+.evn > div { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:.35rem .1rem; border-radius:.8rem; background:var(--card); font-size:.78rem; line-height:1.25; }
+.evn i { font-style:normal; font-size:1.6rem; line-height:2.1rem; }
+.evn small { color:var(--soft); font-variant-numeric:tabular-nums; }
+.evb { font-size:3.4rem; line-height:4rem; }
+.evs { color:var(--soft); }

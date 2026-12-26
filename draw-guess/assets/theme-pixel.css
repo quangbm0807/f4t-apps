@@ -1,0 +1,1035 @@
+/* Pixel theme: 8-bit console look.
+   Palette: Sweetie 16 by GrafxKid (lospec.com/palette-list/sweetie-16).
+   Fonts: Press Start 2P (titles, labels; crisp at multiples of 8px) and
+   Pixelify Sans (body text). Both SIL OFL 1.1, vendored in ./vendor.
+   Borders: notched-corner pixel frames and bevelled buttons in the spirit of NES.css. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./vendor/press-start-2p.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./vendor/pixelify-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html[data-theme='pixel'] {
+  /* Sweetie 16 */
+  --s-black: #1a1c2c;
+  --s-purple: #5d275d;
+  --s-red: #b13e53;
+  --s-orange: #ef7d57;
+  --s-yellow: #ffcd75;
+  --s-lime: #a7f070;
+  --s-green: #38b764;
+  --s-teal: #257179;
+  --s-navy: #29366f;
+  --s-blue: #3b5dc9;
+  --s-sky: #41a6f6;
+  --s-cyan: #73eff7;
+  --s-white: #f4f4f4;
+  --s-silver: #94b0c2;
+  --s-slate: #566c86;
+  --s-ink: #333c57;
+
+  --bg: var(--s-black);
+  --bg-2: #20233a;
+  --panel: var(--s-ink);
+  --panel-2: var(--s-navy);
+  --line: var(--s-slate);
+  --line-2: var(--s-silver);
+  --ink: var(--s-white);
+  --muted: var(--s-silver);
+  --accent: var(--s-blue);
+  --accent-2: var(--s-sky);
+  --marker: var(--s-yellow);
+  --marker-ink: var(--s-black);
+  --good: var(--s-lime);
+  --good-bg: rgba(56, 183, 100, 0.22);
+  --warn: var(--s-orange);
+  --warn-bg: rgba(239, 125, 87, 0.18);
+  --danger: var(--s-red);
+  --secret: var(--s-cyan);
+  --r-lg: 0;
+  --r-md: 0;
+  --r-sm: 0;
+  --px: 4px;
+  --pixel: 'Press Start 2P', monospace;
+  --display: var(--pixel);
+}
+
+/* notched pixel frame: four hard shadows, no radius. Declared on the framed
+   elements themselves so each one resolves its own --fc colour. */
+html[data-theme='pixel'] :is(#top, #players, #chat, #tools, #board, .card) {
+  --frame: 0 calc(var(--px) * -1) 0 0 var(--fc), 0 var(--px) 0 0 var(--fc),
+    calc(var(--px) * -1) 0 0 0 var(--fc), var(--px) 0 0 0 var(--fc);
+}
+
+html[data-theme='pixel'] body {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  /* 2-pixel dither, like an old console backdrop */
+  background-color: var(--s-black);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%2329366f' fill-opacity='.45'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%2329366f' fill-opacity='.45'/%3E%3C/svg%3E");
+}
+
+html[data-theme='pixel'] #app {
+  gap: 16px;
+  padding: 16px;
+}
+
+html[data-theme='pixel'] #top,
+html[data-theme='pixel'] #players,
+html[data-theme='pixel'] #chat,
+html[data-theme='pixel'] #tools {
+  --fc: var(--s-black);
+  border: 0;
+  border-radius: 0;
+  background: var(--s-ink);
+  box-shadow: var(--frame), inset 0 0 0 var(--px) var(--s-slate);
+}
+
+/* ---------------------------------------------------------------- header */
+html[data-theme='pixel'] #round:not(:empty) {
+  font-family: var(--pixel);
+  font-size: 8px;
+  letter-spacing: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--s-black);
+  color: var(--s-silver);
+  padding: 8px 10px;
+}
+
+html[data-theme='pixel'] #round b {
+  color: var(--s-yellow);
+}
+
+html[data-theme='pixel'] #word .title {
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--s-white);
+  text-shadow: 3px 3px 0 var(--s-red);
+}
+
+html[data-theme='pixel'] #word .muted,
+html[data-theme='pixel'] #word .label {
+  font-family: var(--pixel);
+  font-size: 8px;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+html[data-theme='pixel'] #word .count {
+  font-family: var(--pixel);
+  font-size: 8px;
+}
+
+html[data-theme='pixel'] #word .tiles {
+  gap: 6px;
+}
+
+html[data-theme='pixel'] #word .tile {
+  width: 26px;
+  height: 32px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--pixel);
+  font-size: 16px;
+  background: var(--s-black);
+  color: var(--s-white);
+  box-shadow: inset 0 -4px 0 0 var(--s-slate);
+}
+
+html[data-theme='pixel'] #word .tile.hidden::after {
+  width: 12px;
+  height: 4px;
+  border-radius: 0;
+  background: var(--s-silver);
+  margin-top: 12px;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+html[data-theme='pixel'] #word .tile.shown {
+  background: var(--s-yellow);
+  color: var(--s-black);
+  box-shadow: inset 0 -4px 0 0 var(--s-orange);
+}
+
+html[data-theme='pixel'] #word .tiles.known .tile {
+  background: var(--s-yellow);
+  color: var(--s-black);
+  box-shadow: inset 0 -4px 0 0 var(--s-orange);
+}
+
+html[data-theme='pixel'] #word .tiles.won .tile {
+  background: var(--s-lime);
+  color: var(--s-black);
+  box-shadow: inset 0 -4px 0 0 var(--s-green);
+}
+
+html[data-theme='pixel'] #word .tile.pop {
+  animation: px-pop 0.4s steps(4);
+}
+
+@keyframes px-pop {
+  0% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* timer: segmented HP bar instead of a ring */
+html[data-theme='pixel'] #timer {
+  width: 116px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pixel);
+  font-size: 12px;
+}
+
+html[data-theme='pixel'] #timer[hidden] {
+  display: none;
+}
+
+html[data-theme='pixel'] #timer svg {
+  display: none;
+}
+
+html[data-theme='pixel'] #timer .bar {
+  display: block;
+  flex: 1;
+  height: 16px;
+  background: var(--s-black);
+  box-shadow: inset 0 0 0 2px var(--s-slate);
+  padding: 4px;
+}
+
+html[data-theme='pixel'] #timer .bar b {
+  display: block;
+  height: 100%;
+  width: calc(var(--frac, 1) * 100%);
+  background-color: var(--s-lime);
+  /* chunky segments */
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+  transition: width 0.25s steps(2);
+}
+
+html[data-theme='pixel'] #timer.low {
+  animation: blink 0.8s steps(1) infinite;
+}
+
+html[data-theme='pixel'] #timer.low .bar b {
+  background-color: var(--s-red);
+}
+
+html[data-theme='pixel'] #gallery-btn,
+html[data-theme='pixel'] #watch-btn,
+html[data-theme='pixel'] #lang-btn,
+html[data-theme='pixel'] #theme-btn,
+html[data-theme='pixel'] #news-btn,
+html[data-theme='pixel'] #help-btn {
+  font-family: var(--pixel);
+  font-size: 8px;
+}
+
+/* ---------------------------------------------------------------- players */
+html[data-theme='pixel'] .player {
+  border: 0;
+  border-radius: 0;
+  background: var(--s-black);
+}
+
+html[data-theme='pixel'] .player .av,
+html[data-theme='pixel'] .who .av,
+html[data-theme='pixel'] .place .av {
+  border-radius: 0;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 3px var(--s-slate);
+}
+
+html[data-theme='pixel'] .player.me {
+  background: var(--s-navy);
+}
+
+html[data-theme='pixel'] .player.drawing {
+  background: var(--s-purple);
+  box-shadow: inset 0 0 0 3px var(--s-yellow);
+}
+
+html[data-theme='pixel'] .player.drawing .av,
+html[data-theme='pixel'] .who .av {
+  box-shadow: 0 0 0 3px var(--s-yellow);
+}
+
+html[data-theme='pixel'] .player.guessed {
+  background: var(--s-teal);
+}
+
+html[data-theme='pixel'] .player.guessed .av {
+  box-shadow: 0 0 0 3px var(--s-lime);
+}
+
+html[data-theme='pixel'] .player .rank,
+html[data-theme='pixel'] .player .gain {
+  font-family: var(--pixel);
+  font-size: 8px;
+}
+
+html[data-theme='pixel'] .player .rank {
+  color: var(--s-yellow);
+}
+
+html[data-theme='pixel'] .player .score {
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- board */
+html[data-theme='pixel'] #board {
+  --fc: var(--s-black);
+  border-radius: 0;
+  box-shadow: var(--frame), 0 0 0 8px var(--s-silver), 0 0 0 12px var(--s-black);
+}
+
+html[data-theme='pixel'] #overlay {
+  border-radius: 0;
+  background: rgba(26, 28, 44, 0.85);
+}
+
+html[data-theme='pixel'] .card {
+  --fc: var(--s-white);
+  border: 0;
+  border-radius: 0;
+  background: var(--s-black);
+  box-shadow: var(--frame), 0 0 0 8px var(--s-black);
+  animation: px-in 0.24s steps(3);
+}
+
+@keyframes px-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+html[data-theme='pixel'] .card h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 var(--s-red);
+}
+
+html[data-theme='pixel'] .card h2 {
+  font-size: 16px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+html[data-theme='pixel'] .card .lead {
+  font-size: 15px;
+}
+
+html[data-theme='pixel'] h2.reveal {
+  font-size: 24px;
+  padding: 12px 16px 8px;
+  background: var(--s-yellow);
+  color: var(--s-black);
+  box-shadow: inset 0 -6px 0 0 var(--s-orange), 0 0 0 4px var(--s-black);
+}
+
+html[data-theme='pixel'] .muted {
+  color: var(--s-silver);
+}
+
+/* fields */
+html[data-theme='pixel'] .field {
+  font-family: var(--pixel);
+  font-size: 8px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+html[data-theme='pixel'] .field b,
+html[data-theme='pixel'] .field select,
+html[data-theme='pixel'] .field input,
+html[data-theme='pixel'] .custom-time input,
+html[data-theme='pixel'] .custom-body textarea,
+html[data-theme='pixel'] #guess {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--s-white);
+  color: var(--s-black);
+  box-shadow: inset 3px 3px 0 0 var(--s-silver), 0 0 0 3px var(--s-black);
+}
+
+html[data-theme='pixel'] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H8v2H6v2H4V4H2V2H0z' fill='%231a1c2c'/%3E%3C/svg%3E");
+}
+
+html[data-theme='pixel'] select option,
+html[data-theme='pixel'] select optgroup {
+  background: var(--s-white);
+  color: var(--s-black);
+}
+
+html[data-theme='pixel'] #guess::placeholder {
+  color: var(--s-slate);
+}
+
+html[data-theme='pixel'] #guess:focus {
+  box-shadow: inset 3px 3px 0 0 var(--s-silver), 0 0 0 3px var(--s-sky);
+}
+
+html[data-theme='pixel'] .custom-words {
+  border: 0;
+  border-radius: 0;
+  background: var(--s-ink);
+  box-shadow: inset 0 0 0 3px var(--s-slate);
+}
+
+html[data-theme='pixel'] .note,
+html[data-theme='pixel'] .custom-info {
+  border-radius: 0;
+}
+
+/* buttons: bevelled like a console menu */
+html[data-theme='pixel'] .primary,
+html[data-theme='pixel'] .ghost,
+html[data-theme='pixel'] #guess-form button,
+html[data-theme='pixel'] .choice {
+  font-family: var(--pixel);
+  font-size: 12px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 16px 12px;
+  transition: none;
+}
+
+html[data-theme='pixel'] .primary,
+html[data-theme='pixel'] #guess-form button {
+  background: var(--s-green);
+  color: var(--s-white);
+  box-shadow: inset -4px -4px 0 0 var(--s-teal), 0 0 0 4px var(--s-black);
+  text-shadow: 2px 2px 0 var(--s-teal);
+}
+
+html[data-theme='pixel'] .primary:hover:not(:disabled),
+html[data-theme='pixel'] #guess-form button:hover {
+  background: var(--s-lime);
+  color: var(--s-black);
+  text-shadow: none;
+}
+
+html[data-theme='pixel'] .primary:active:not(:disabled),
+html[data-theme='pixel'] #guess-form button:active {
+  transform: none;
+  box-shadow: inset 4px 4px 0 0 var(--s-teal), 0 0 0 4px var(--s-black);
+}
+
+html[data-theme='pixel'] .primary:not(:disabled)::before {
+  content: '▶ ';
+  animation: blink 1s steps(1) infinite;
+}
+
+html[data-theme='pixel'] .primary:disabled {
+  background: var(--s-slate);
+  color: var(--s-silver);
+  text-shadow: none;
+  box-shadow: inset -4px -4px 0 0 var(--s-ink), 0 0 0 4px var(--s-black);
+}
+
+html[data-theme='pixel'] #guess-form {
+  gap: 12px;
+  padding: 14px;
+  border-top: 0;
+}
+
+html[data-theme='pixel'] #guess-form button {
+  font-size: 8px;
+  padding: 0 12px;
+}
+
+html[data-theme='pixel'] .ghost {
+  background: var(--s-white);
+  color: var(--s-black);
+  box-shadow: inset -4px -4px 0 0 var(--s-silver), 0 0 0 4px var(--s-black);
+}
+
+html[data-theme='pixel'] .choice {
+  font-size: 12px;
+  background: var(--s-yellow);
+  color: var(--s-black);
+  box-shadow: inset -4px -4px 0 0 var(--s-orange), 0 0 0 4px var(--s-black);
+}
+
+html[data-theme='pixel'] .choice:hover {
+  background: var(--s-white);
+  transform: translateY(-4px);
+}
+
+html[data-theme='pixel'] .gain-row,
+html[data-theme='pixel'] .place {
+  border: 0;
+  border-radius: 0;
+  background: var(--s-ink);
+}
+
+html[data-theme='pixel'] .gain-row b,
+html[data-theme='pixel'] .place b {
+  font-family: var(--pixel);
+  font-size: 8px;
+}
+
+html[data-theme='pixel'] .place.p1 {
+  background: var(--s-purple);
+  box-shadow: inset 0 0 0 3px var(--s-yellow);
+}
+
+/* ---------------------------------------------------------------- tools */
+html[data-theme='pixel'] .tool,
+html[data-theme='pixel'] .size {
+  border: 0;
+  border-radius: 0;
+  background: var(--s-white);
+  color: var(--s-black);
+  box-shadow: inset -3px -3px 0 0 var(--s-silver), 0 0 0 3px var(--s-black);
+  transition: none;
+}
+
+html[data-theme='pixel'] .tool:hover:not(:disabled),
+html[data-theme='pixel'] .size:hover {
+  background: var(--s-cyan);
+}
+
+html[data-theme='pixel'] .tool.on,
+html[data-theme='pixel'] .size.on {
+  background: var(--s-yellow);
+  color: var(--s-black);
+  box-shadow: inset 3px 3px 0 0 var(--s-orange), 0 0 0 3px var(--s-black);
+}
+
+html[data-theme='pixel'] .tool.danger:hover:not(:disabled) {
+  background: var(--s-red);
+  color: var(--s-white);
+}
+
+html[data-theme='pixel'] .group {
+  gap: 9px;
+}
+
+html[data-theme='pixel'] .group.seg {
+  gap: 3px;
+}
+
+html[data-theme='pixel'] .group.seg .tool:first-child,
+html[data-theme='pixel'] .group.seg .tool:last-child {
+  border-radius: 0;
+  margin-left: 0;
+}
+
+html[data-theme='pixel'] .size i {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme='pixel'] .swatch {
+  border: 0;
+  border-radius: 0;
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 0 0 3px var(--s-black);
+}
+
+html[data-theme='pixel'] .swatch.on {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--s-black), 0 0 0 6px var(--s-yellow);
+}
+
+html[data-theme='pixel'] .group.swatches {
+  gap: 5px;
+}
+html[data-theme='pixel'] .group.swatches .swatch {
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 2px var(--s-black);
+}
+html[data-theme='pixel'] .group.swatches .swatch.on {
+  box-shadow: 0 0 0 2px var(--s-black), 0 0 0 5px var(--s-yellow);
+}
+html[data-theme='pixel'] .swatch.custom {
+  border-radius: 0;
+  background: conic-gradient(#b13e53, #ffcd75, #38b764, #41a6f6, #5d275d, #b13e53);
+}
+html[data-theme='pixel'] .swatch.custom::-webkit-color-swatch {
+  border-radius: 0;
+}
+html[data-theme='pixel'] .swatch.custom::-moz-color-swatch {
+  border-radius: 0;
+}
+
+html[data-theme='pixel'] .tool svg {
+  shape-rendering: crispEdges;
+}
+
+/* ---------------------------------------------------------------- chat */
+html[data-theme='pixel'] .line {
+  border-radius: 0;
+  background: var(--s-black);
+  animation: none;
+}
+
+html[data-theme='pixel'] .line.correct {
+  background: var(--s-teal);
+  color: var(--s-lime);
+  box-shadow: inset 4px 0 0 var(--s-lime);
+}
+
+html[data-theme='pixel'] .line.close {
+  background: var(--s-purple);
+  color: var(--s-yellow);
+  box-shadow: inset 4px 0 0 var(--s-orange);
+}
+
+html[data-theme='pixel'] .line.sys {
+  background: transparent;
+  font-family: var(--pixel);
+  font-size: 8px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- confetti → pixel sparks */
+html[data-theme='pixel'] .confetti i {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  animation-timing-function: steps(14);
+}
+
+/* ---------------------------------------------------------------- pixel scrollbars
+   Square, chunky, Sweetie-16 colours. Chrome/Edge use the ::-webkit rules; setting the
+   standard scrollbar-color there would switch them off, so it is for Firefox only. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: #566c86 #1a1c2c;
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1c2c;
+  box-shadow: inset 0 0 0 2px #333c57;
+}
+::-webkit-scrollbar-thumb {
+  background: #566c86;
+  border: 2px solid #1a1c2c;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 #94b0c2, inset -2px -2px 0 #333c57;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #41a6f6;
+  box-shadow: inset 2px 2px 0 #73eff7, inset -2px -2px 0 #29366f;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #ffcd75;
+  box-shadow: inset 2px 2px 0 #f4f4f4, inset -2px -2px 0 #ef7d57;
+}
+::-webkit-scrollbar-corner {
+  background: #1a1c2c;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- minimized */
+html[data-theme='pixel'] body.mini #app {
+  gap: 8px;
+  padding: 8px;
+}
+
+html[data-theme='pixel'] body.mini #timer {
+  width: 72px;
+}
+
+html[data-theme='pixel'] body.mini #word .tile {
+  width: 16px;
+  height: 20px;
+  font-size: 8px;
+}
+
+html[data-theme='pixel'] :is(.shot-img, .gallery-big img) {
+  border-radius: 0;
+  border: var(--px) solid var(--s-black);
+  image-rendering: pixelated;
+}
+
+html[data-theme='pixel'] #overlay.docked {
+  background: transparent;
+}
+
+/* ================================================================
+   Readability + life pass.
+   Rule: Press Start 2P only for titles and BIG numbers (14px+);
+   every small label is Pixelify Sans, bold, 13px or more.
+   ================================================================ */
+html[data-theme='pixel'] body {
+  font-size: 16px;
+  font-weight: 500;
+  /* slow drifting pixel stars over the dither */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Crect x='20' y='30' width='4' height='4' fill='%2373eff7' fill-opacity='.45'/%3E%3Crect x='110' y='90' width='4' height='4' fill='%23ffcd75' fill-opacity='.4'/%3E%3Crect x='70' y='140' width='2' height='2' fill='%23f4f4f4' fill-opacity='.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%2329366f' fill-opacity='.45'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%2329366f' fill-opacity='.45'/%3E%3C/svg%3E");
+  animation: px-drift 40s steps(160) infinite;
+}
+html[data-theme='pixel'] body.mini {
+  animation: none;
+}
+@keyframes px-drift {
+  to {
+    background-position: -160px 160px, 0 0;
+  }
+}
+
+html[data-theme='pixel'] {
+  --muted: #b3c7d4;
+}
+
+/* round chip: big readable number */
+html[data-theme='pixel'] #round:not(:empty) {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--s-white);
+  background: var(--s-black);
+  padding: 7px 10px;
+  box-shadow: 0 0 0 3px var(--s-slate);
+}
+html[data-theme='pixel'] #round b {
+  font-family: var(--pixel);
+  font-size: 16px;
+  color: var(--s-yellow);
+  margin: 0 2px;
+}
+
+html[data-theme='pixel'] #word .title i {
+  color: var(--s-orange);
+  display: inline-block;
+  animation: px-hop 2.4s steps(2) infinite;
+}
+@keyframes px-hop {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-4px);
+  }
+}
+
+html[data-theme='pixel'] #word .muted,
+html[data-theme='pixel'] #word .label {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+html[data-theme='pixel'] #word .count {
+  font-family: var(--pixel);
+  font-size: 12px;
+  color: var(--s-cyan);
+  background: var(--s-black);
+  padding: 6px 6px 4px;
+}
+
+/* timer: big number box + segmented bar */
+html[data-theme='pixel'] #timer {
+  width: 170px;
+  height: 40px;
+  gap: 10px;
+  --tc: var(--s-lime);
+}
+html[data-theme='pixel'] #timer span {
+  min-width: 3.2ch;
+  padding: 8px 6px 6px;
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--s-black);
+  background: var(--tc);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 0 0 3px var(--s-black);
+}
+html[data-theme='pixel'] #timer .bar {
+  height: 20px;
+}
+html[data-theme='pixel'] #timer .bar b {
+  background-color: var(--tc);
+}
+html[data-theme='pixel'] #timer.low {
+  --tc: var(--s-orange);
+  animation: none;
+}
+html[data-theme='pixel'] #timer.low span {
+  animation: px-shake 0.5s steps(2) infinite;
+}
+html[data-theme='pixel'] #timer.low .bar b {
+  background-color: var(--s-orange);
+}
+@keyframes px-shake {
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+html[data-theme='pixel'] #gallery-btn,
+html[data-theme='pixel'] #watch-btn,
+html[data-theme='pixel'] #lang-btn,
+html[data-theme='pixel'] #theme-btn,
+html[data-theme='pixel'] #news-btn {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* players: rank badge, gold score, popping gains */
+html[data-theme='pixel'] .player {
+  padding: 8px 10px;
+}
+html[data-theme='pixel'] .player .rank {
+  width: auto;
+  min-width: 30px;
+  padding: 6px 4px 4px;
+  font-size: 12px;
+  color: var(--s-black);
+  background: var(--s-silver);
+}
+html[data-theme='pixel'] .player .gain:empty {
+  display: none;
+}
+html[data-theme='pixel'] .player .score {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--s-yellow);
+}
+html[data-theme='pixel'] .player .gain {
+  font-size: 12px;
+  color: var(--s-black);
+  background: var(--s-lime);
+  padding: 3px 4px 1px;
+  animation: px-gain 0.6s steps(4);
+}
+@keyframes px-gain {
+  from {
+    transform: translateY(8px) scale(1.4);
+  }
+}
+html[data-theme='pixel'] .player.drawing {
+  animation: px-bob 0.9s steps(2) infinite;
+}
+html[data-theme='pixel'] .player.drawing .badge {
+  animation: px-hop 1.2s steps(2) infinite;
+}
+@keyframes px-bob {
+  50% {
+    box-shadow: inset 0 0 0 3px var(--s-orange);
+  }
+}
+html[data-theme='pixel'] .player.guessed .badge {
+  animation: px-gain 0.5s steps(3);
+}
+
+/* labels and fields */
+html[data-theme='pixel'] .field {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+/* buttons: arrow nudges, hover lifts */
+html[data-theme='pixel'] .primary:not(:disabled)::before {
+  display: inline-block;
+  animation: px-nudge 0.8s steps(2) infinite;
+}
+@keyframes px-nudge {
+  50% {
+    transform: translateX(3px);
+  }
+}
+html[data-theme='pixel'] .primary:hover:not(:disabled),
+html[data-theme='pixel'] .ghost:hover {
+  transform: translateY(-2px);
+}
+html[data-theme='pixel'] #guess-form button {
+  font-size: 12px;
+}
+html[data-theme='pixel'] .choice {
+  font-size: 14px;
+}
+
+/* reveal + podium numbers */
+html[data-theme='pixel'] .gain-row b,
+html[data-theme='pixel'] .place b {
+  font-size: 15px;
+  color: var(--s-yellow);
+}
+html[data-theme='pixel'] .gain-row b {
+  color: var(--s-lime);
+}
+html[data-theme='pixel'] .place {
+  animation: px-rise 0.5s steps(4) backwards;
+}
+html[data-theme='pixel'] .place.p1 {
+  animation-delay: 0.3s;
+}
+html[data-theme='pixel'] .place.p2 {
+  animation-delay: 0.15s;
+}
+html[data-theme='pixel'] .place .medal {
+  animation: px-hop 1.6s steps(2) infinite;
+}
+@keyframes px-rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+html[data-theme='pixel'] h2.reveal {
+  animation: px-reveal 0.5s steps(5);
+}
+@keyframes px-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* chat: system lines readable */
+html[data-theme='pixel'] .line {
+  font-size: 15px;
+}
+html[data-theme='pixel'] .line.sys {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  text-transform: none;
+  color: var(--s-silver);
+}
+html[data-theme='pixel'] .line.correct {
+  animation: px-gain 0.4s steps(3);
+}
+
+html[data-theme='pixel'] body.mini #timer {
+  width: 90px;
+}
+html[data-theme='pixel'] body.mini #timer span {
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='pixel'] *,
+  html[data-theme='pixel'] *::before,
+  html[data-theme='pixel'] body {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Vietnamese
+   Press Start 2P and Pixelify Sans have no Vietnamese letters (ư, ơ, ạ, ế…), and mixing
+   in fallback glyphs looks broken. So Vietnamese UI text, and Vietnamese room words,
+   switch fully to VT323 (SIL OFL, vendored), scaled up to match the pixel sizes. */
+@font-face {
+  font-family: 'VT323';
+  src: url('./vendor/vt323-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VT323';
+  src: url('./vendor/vt323-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VT323';
+  src: url('./vendor/vt323-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+}
+
+html[lang='vi'][data-theme='pixel'] {
+  --pixel: 'VT323', monospace;
+}
+html[lang='vi'][data-theme='pixel'] body,
+html[lang='vi'][data-theme='pixel'] body :not(svg, svg *) {
+  font-family: 'VT323', monospace !important;
+  /* VT323 has a small x-height: scale it so 8–15px pixel labels stay readable */
+  font-size-adjust: 0.62;
+  letter-spacing: 0.02em;
+}
+
+/* Vietnamese room words in an English UI */
+html[data-theme='pixel'] body[data-words='vi'] :is(#word .tile, .choice, .reveal, .shot figcaption b, #log .txt) {
+  font-family: 'VT323', monospace;
+  font-size-adjust: 0.62;
+}
+
+/* the header gets busy in Vietnamese: keep its buttons compact */
+html[lang='vi'][data-theme='pixel'] .top-right :is(#gallery-btn, #watch-btn, #lang-btn, #theme-btn, #news-btn, #help-btn) {
+  font-size: 15px !important;
+  padding: 4px 8px;
+}
+
+/* rate the drawing + best artist */
+html[data-theme='pixel'] .star {
+  font-family: system-ui, sans-serif;
+  text-shadow: 2px 2px 0 var(--s-black);
+}
+html[data-theme='pixel'] .star.on,
+html[data-theme='pixel'] .stars:hover .star {
+  color: var(--s-yellow);
+}
+html[data-theme='pixel'] .rate-result,
+html[data-theme='pixel'] .best-artist .ba-label {
+  color: var(--s-yellow);
+}
+html[data-theme='pixel'] .best-artist {
+  border-radius: 0;
+  border: 3px solid var(--s-yellow);
+  background: var(--s-black);
+}

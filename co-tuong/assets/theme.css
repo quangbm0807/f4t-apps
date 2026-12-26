@@ -1,0 +1,4 @@
+/* Cờ Tướng colours; everything else is in style.css */
+@font-face { font-family:'XiangQi'; src:url('./vendor/xiangqi.woff2') format('woff2'); font-display:swap; }
+:root { --back:#2b1424; --panel:#3a1d30; --rim:#7a4522; --s0:#d23b4a; --s1:#23253a;
+  --scene:radial-gradient(ellipse at 35% 45%, transparent 0, rgba(26,12,24,.65) 100%), linear-gradient(#4a1c33 0 3px, transparent 3px) 0 0 / 64px 28px, linear-gradient(90deg, #4a1c33 0 3px, transparent 3px 50%, #4a1c33 50% calc(50% + 3px), transparent calc(50% + 3px)) 0 0 / 64px 56px, #6a2a40; }

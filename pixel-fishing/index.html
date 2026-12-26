@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Pixel Fishing</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/style.css?v=3e7bcfc" />
+    <link rel="stylesheet" href="./assets/studio.css?v=3e7bcfc" />
+  </head>
+  <body>
+    <div id="scene">
+      <div id="stage">
+        <header>
+          <div id="logo"><canvas id="logo-c" width="92" height="60"></canvas><span>Pixel <b>Fishing</b></span></div>
+          <div id="chips"></div>
+          <div id="hbtns">
+            <button class="hb" id="yt-btn" type="button">📺</button>
+            <button class="hb" id="sound-btn" type="button">♪</button>
+            <button class="hb" id="lang-btn" type="button"></button>
+            <button class="hb" id="news-btn" type="button">v</button>
+            <button class="hb" id="help-btn" type="button" aria-label="How to play">?</button>
+          </div>
+        </header>
+        <div id="maps" hidden></div>
+
+        <div id="lakebox">
+          <canvas id="lake" width="720" height="608"></canvas>
+          <div id="tags" aria-hidden="true"></div>
+          <div id="banner" hidden></div>
+          <div id="reel" hidden>
+            <div class="rt"><b id="reel-t"></b><span class="vs" id="reel-vs"></span></div>
+            <div class="gauge"><i class="slack" id="g-slack"></i><i class="ok" id="g-ok"></i><i class="snap" id="g-snap"></i><b class="mark" id="g-mark"></b></div>
+            <div class="rb"><span id="rb-l"></span><b id="rb-m"></b><span id="rb-r"></span></div>
+            <div class="stam"><span id="stam-l"></span><i><b id="stam-b"></b></i></div>
+          </div>
+          <div id="brag" hidden></div>
+          <div id="hint" aria-live="polite" hidden></div>
+          <div id="card" hidden></div>
+        </div>
+
+        <aside id="side">
+          <div id="evstrip" hidden></div>
+          <div class="s-me">
+            <span class="coin num" id="coins"></span>
+            <div class="sbtns">
+              <button class="big shop" id="shop-btn" type="button">Shop</button>
+              <button class="big book" id="book-btn" type="button">Book</button>
+            </div>
+            <div class="mebox">
+              <button class="srow" id="me-name" type="button"></button>
+              <button class="srow" id="rod-slot" type="button"></button>
+              <button class="srow" id="bait-slot" type="button"></button>
+              <div class="srow" id="tally"></div>
+            </div>
+          </div>
+          <div class="s-room">
+            <div class="recbox">
+              <div class="ptitle" id="rec-t"></div>
+              <div id="recs"></div>
+            </div>
+            <div class="feedbox">
+              <div class="ptitle" id="feed-t"></div>
+              <div id="feed"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="modal" id="book" hidden><div class="panel wide"></div></div>
+        <div class="modal" id="shop" hidden><div class="panel"></div></div>
+        <div class="modal" id="feats" hidden><div class="panel"></div></div>
+        <div class="modal" id="gift" role="dialog" aria-modal="true" hidden><div class="panel"></div></div>
+        <div class="modal" id="sad" role="dialog" aria-modal="true" hidden><div class="panel"></div></div>
+        <div class="modal" id="help" hidden><div class="panel"></div></div>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+
+    <!-- No <form> anywhere: Free4Talk's iframe sandbox has no allow-forms. -->
+    <script src="./assets/free4talk.js?v=3e7bcfc"></script>
+    <script src="./assets/audio.js?v=3e7bcfc"></script>
+    <script src="./assets/kit.js?v=3e7bcfc"></script>
+    <script src="./assets/i18n.js?v=3e7bcfc"></script>
+    <script src="./assets/worlds.js?v=3e7bcfc"></script>
+    <script src="./assets/world-alps.js?v=3e7bcfc"></script>
+    <script src="./assets/world-latin.js?v=3e7bcfc"></script>
+    <script src="./assets/world-cities.js?v=3e7bcfc"></script>
+    <script src="./assets/world-wonders.js?v=3e7bcfc"></script>
+    <script src="./assets/world-more.js?v=3e7bcfc"></script>
+    <script src="./assets/world-real1.js?v=3e7bcfc"></script>
+    <script src="./assets/world-real2.js?v=3e7bcfc"></script>
+    <script src="./assets/world-fairy.js?v=3e7bcfc"></script>
+    <script src="./assets/world-brush.js?v=3e7bcfc"></script>
+    <script src="./assets/world-hawaii.js?v=3e7bcfc"></script>
+    <script src="./assets/world-rapanui.js?v=3e7bcfc"></script>
+    <script src="./assets/world-titicaca.js?v=3e7bcfc"></script>
+    <script src="./assets/world-guilin.js?v=3e7bcfc"></script>
+    <script src="./assets/world-rare.js?v=3e7bcfc"></script>
+    <script src="./assets/world-snakes.js?v=3e7bcfc"></script>
+    <script src="./assets/world-kinds.js?v=3e7bcfc"></script>
+    <script src="./assets/world-angkor.js?v=3e7bcfc"></script>
+    <script src="./assets/world-bali.js?v=3e7bcfc"></script>
+    <script src="./assets/world-rio.js?v=3e7bcfc"></script>
+    <script src="./assets/world-london.js?v=3e7bcfc"></script>
+    <script src="./assets/world-istanbul.js?v=3e7bcfc"></script>
+    <script src="./assets/world-antarctica.js?v=3e7bcfc"></script>
+    <script src="./assets/world-norway.js?v=3e7bcfc"></script>
+    <script src="./assets/world-maldives.js?v=3e7bcfc"></script>
+    <script src="./assets/wordguard.js?v=3e7bcfc"></script>
+    <script src="./assets/feedback.js?v=3e7bcfc"></script>
+    <script src="./assets/changelog.js?v=3e7bcfc"></script>
+    <script src="./assets/progress.js?v=3e7bcfc"></script>
+    <script src="./assets/fish.js?v=3e7bcfc"></script>
+    <script src="./assets/feats.js?v=3e7bcfc"></script>
+    <script src="./assets/guard.js?v=3e7bcfc"></script>
+    <script src="./assets/beasts.js?v=3e7bcfc"></script>
+    <script src="./assets/nap.js?v=3e7bcfc"></script>
+    <script src="./assets/art.js?v=3e7bcfc"></script>
+    <script src="./assets/react.js?v=3e7bcfc"></script>
+    <script src="./assets/studio.js?v=3e7bcfc"></script>
+    <script type="module" src="./assets/app.js?v=3e7bcfc"></script>
+  </body>
+</html>

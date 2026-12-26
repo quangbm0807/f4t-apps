@@ -1,0 +1,47 @@
+/* the decorating mode (decor.js) */
+#deco-btn { position:absolute; left:.75rem; top:7.7rem; display:flex; align-items:center; gap:.35rem; padding:.3rem .8rem .3rem .55rem; font-weight:800; font-size:.9rem; }
+#deco-btn i { font-style:normal; font-size:1.3rem; line-height:1.6rem; }
+#deco-btn:hover { filter:brightness(1.05); }
+body.slim #deco-btn { top:9.3rem; padding:.15rem .6rem .15rem .4rem; }
+body.hunting #deco-btn, body.deco :is(#deco-btn, #goal-btn, #side, #foot, #tray, #hint, .f4rx-wrap) { display:none !important; }
+#deco { position:absolute; left:.75rem; right:.75rem; bottom:.9rem; max-width:62rem; margin:0 auto; padding:.45rem .55rem .5rem; }
+.dh { display:flex; align-items:center; gap:.5rem; }
+.dtabs { flex:1; min-width:0; display:flex; gap:.3rem; overflow-x:auto; scrollbar-width:none; }
+.dtabs::-webkit-scrollbar { display:none; }
+.dtabs button { flex:none; padding:.3rem .7rem; border-radius:.7rem; font-weight:800; color:var(--soft); background:#f8ecd0; white-space:nowrap; }
+.dtabs button.on { background:#ffc94d; color:var(--ink); }
+.dok { flex:none; }
+.dl { display:flex; align-items:center; gap:.4rem; min-height:2.3rem; margin:.3rem 0; }
+.dt { flex:none; display:flex; align-items:center; gap:.25rem; padding:.2rem .6rem; border-radius:.7rem; background:var(--card); font-weight:800; font-size:.8rem; white-space:nowrap; }
+.dt i { font-style:normal; font-size:1.05rem; line-height:1.5rem; }
+.dt.on { background:#ffc94d; box-shadow:inset 0 0 0 2px #e2912a; }
+.dhint { flex:1; min-width:0; color:var(--soft); font-size:.8rem; line-height:1.15; }
+.dn { flex:none; color:var(--soft); font-size:.8rem; font-variant-numeric:tabular-nums; }
+.dsw { flex:none; display:flex; gap:.25rem; }
+.dsw button { width:1.7rem; height:1.7rem; border-radius:50%; border:2px solid #fff; background:var(--card); box-shadow:0 0 0 1px var(--edge); font-weight:800; line-height:1; }
+.dsw button.on { box-shadow:0 0 0 3px #e2912a; }
+.ds { display:flex; gap:.4rem; overflow-x:auto; overscroll-behavior:contain; padding-bottom:.25rem; scrollbar-width:thin; scrollbar-color:var(--edge) transparent; }
+.dc { flex:none; width:6.1rem; padding:.2rem .2rem .3rem; border-radius:.75rem; background:var(--card); text-align:center; font-size:.76rem; line-height:1.25; }
+.dc img { display:block; height:3.7rem; margin:0 auto; pointer-events:none; }
+.dc b { display:block; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dc em { font-style:normal; font-weight:800; color:var(--gold); }
+.dc em.no { color:#b3271e; }
+.dc em.have { color:#3f7d26; }
+.dc.on { background:#ffc94d; box-shadow:inset 0 0 0 3px #e2912a; }
+.dc.on em { color:var(--ink); }
+.dhome { width:8.6rem; }
+.dhome img { height:4.9rem; }
+body.slim #deco { left:.4rem; right:.4rem; bottom:.6rem; }
+body.slim .dl { flex-wrap:wrap; }
+body.slim .dl .dhint { order:9; flex:1 0 100%; }
+body.slim .dl .dn { margin-left:auto; }
+/* the Studio's window beside the shelves: only the video itself, and room for it when the frame is low */
+body.deco #ytw:not(.in) :is(.yn.ask, .yf) { display:none !important; }
+@media (max-height:480px) {
+  #ytw:not(.in) .yf { display:none !important; }
+  /* the question stands beside the video: under it there is no room above the tools */
+  #ytw:not(.in) .yn.ask:not(:empty) { position:absolute; inset:0 calc(100% + 9px) auto auto; width:136px; background:var(--cream); border-radius:12px; box-shadow:0 0 0 3px var(--edge), 0 5px 0 var(--deep); }
+  #ytw:not(.in) .yv { border-radius:0 0 12px 12px !important; }
+}
+@media (max-height:480px) and (min-width:560px) { body.deco:has(#ytw:not([hidden])) #deco { right:216px; } }
+@media (max-height:460px) { .dhint { display:none; } .dc img { height:2.7rem; } .dhome img { height:3.4rem; } .dl .dn { margin-left:auto; } }

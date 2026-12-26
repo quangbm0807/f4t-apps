@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Heart Parade</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/style.css?v=3e7bcfc" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Time left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+
+      <main id="stage">
+        <div id="arena">
+          <canvas id="view" tabindex="0" aria-label="School hallway"></canvas>
+          <div id="tags" aria-hidden="true"></div>
+          <div id="count" hidden></div>
+          <div id="hud">
+            <div id="lobbybox" hidden></div>
+            <div id="stairs" hidden>
+              <button id="up-btn" type="button" hidden><span class="ic">⬆</span><span></span></button>
+              <button id="down-btn" type="button" hidden><span class="ic">⬇</span><span></span></button>
+            </div>
+            <div id="watchbar" hidden></div>
+            <div id="duel" hidden></div>
+            <button id="heart" type="button" hidden><span class="ic">❤</span><b>Space</b></button>
+          </div>
+          <div id="joy" hidden><i></i></div>
+        </div>
+        <aside id="side">
+          <div id="mystats" hidden></div>
+          <div id="board"></div>
+        </aside>
+        <div id="overlay" hidden></div>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+
+    <!-- No <form> anywhere: Free4Talk's iframe sandbox has no allow-forms. -->
+    <script src="./assets/free4talk.js?v=3e7bcfc"></script>
+    <script src="./assets/audio.js?v=3e7bcfc"></script>
+    <script src="./assets/kit.js?v=3e7bcfc"></script>
+    <script src="./assets/i18n.js?v=3e7bcfc"></script>
+    <script src="./assets/feedback.js?v=3e7bcfc"></script>
+    <script src="./assets/changelog.js?v=3e7bcfc"></script>
+    <script src="./assets/progress.js?v=3e7bcfc"></script>
+    <script src="./assets/rules.js?v=3e7bcfc"></script>
+    <script src="./assets/parade.js?v=3e7bcfc"></script>
+    <script src="./assets/school.js?v=3e7bcfc"></script>
+    <script src="./assets/react.js?v=3e7bcfc"></script>
+    <script type="module" src="./assets/app.js?v=3e7bcfc"></script>
+  </body>
+</html>
