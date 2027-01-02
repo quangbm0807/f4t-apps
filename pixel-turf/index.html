@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Pixel Turf</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/8f0eb396ef770f05.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Time left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+      <main id="stage">
+        <div id="arena">
+          <canvas id="view" tabindex="0" aria-label="Floor"></canvas>
+          <div id="tags" aria-hidden="true"></div>
+          <div id="count" hidden></div>
+          <div id="hud">
+            <div id="lobbybox" hidden></div>
+          </div>
+          <div id="joy" hidden><i></i></div>
+        </div>
+        <aside id="side">
+          <div id="mystats" hidden></div>
+          <div id="board"></div>
+        </aside>
+        <div id="overlay" hidden></div>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/3871591c851d206a.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/47fa7f77f2cb5a61.js"></script>
+<script type="module" src="./assets/959dc856aa54803a.js"></script>
+  </body>
+</html>

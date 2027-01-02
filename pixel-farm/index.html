@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pixel Farm</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/441a1ec83e916675.css">
+    <script defer src="../shared/9850e82d3921eed3.js"></script>
+  </head>
+  <body>
+    <div id="ui">
+      <header id="topbar">
+      <div class="p" id="me"><div id="pic"><div class="lv" id="lv"></div></div><div><b id="farm"></b><div class="bar"><i id="xp"></i></div></div></div>
+      <div class="p" id="clock"></div>
+      <div id="tr">
+        <div class="p" id="coins"><img alt="" id="coin-i" /><b id="coin-n"></b></div>
+        <div id="hbtns">
+          <button class="hb" id="zoom-out" type="button">−</button>
+          <button class="hb" id="map-btn" type="button">🗺️</button>
+          <button class="hb" id="zoom-in" type="button">+</button>
+          <button class="hb" id="pan-done" type="button"></button>
+          <button class="hb" id="yt-btn" type="button">📺</button>
+          <button class="hb" id="sound-btn" type="button">♪</button>
+          <button class="hb" id="lang-btn" type="button"></button>
+          <button class="hb" id="news-btn" type="button">v</button>
+          <button class="hb" id="help-btn" type="button" aria-label="How to play">?</button>
+          <button class="hb" id="goal-btn" type="button"><i>🎁</i><span></span><b hidden></b></button>
+        </div>
+      </div>
+      </header>
+      <main id="stage">
+      <div id="playfield">
+        <canvas id="c"></canvas>
+        <div id="tags" aria-hidden="true"></div>
+        <div id="hint" aria-live="polite" hidden></div>
+      </div>
+      <aside class="p" id="side">
+        <div id="tabs"><button type="button" id="tab-or"></button><button type="button" id="tab-ck"></button><button type="button" id="tab-td"></button></div>
+        <div id="list"></div>
+      </aside>
+      </main>
+      <footer id="dock">
+      <div class="p" id="tray" hidden></div>
+      <div id="foot">
+        <div class="p" id="tools"></div>
+        <div id="activities">
+          <button class="p fb" id="crow-btn" type="button"><i>🧺</i><span></span></button>
+          <button class="p fb" id="wear-btn" type="button"><i>👒</i><span></span></button>
+          <button class="p fb" id="games-btn" type="button"><i>🐥</i><span></span></button>
+          <button class="p fb" id="deco-btn" type="button"><i>🎨</i><span></span></button>
+        </div>
+        <div id="farm-nav">
+          <button class="p fb" id="left-btn" type="button"><i></i><span></span></button>
+          <button class="p fb" id="hop-btn" type="button" hidden><i>🏘️</i><span></span></button>
+          <button class="p fb" id="barn-btn" type="button"><i>📦</i><span></span></button>
+          <button class="p fb" id="shop-btn" type="button"><i>🛒</i><span></span></button>
+        </div>
+      </div>
+      </footer>
+    </div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="p panel"></div></div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/6ec1ef51824ec90f.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/318f4cd2ad5763ab.js"></script>
+<script type="module" src="./assets/530f353390f3eeb0.js"></script>
+  </body>
+</html>

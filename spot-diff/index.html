@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spot the Difference</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/f6c4016f49c9fc90.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+      <div id="timer" hidden aria-label="Seconds left">
+        <i class="bar" aria-hidden="true"><b></b></i>
+        <span></span>
+        <div id="end-btn"></div>
+      </div>
+      <main id="pics">
+        <div class="pic" id="pic-l"><canvas></canvas><div class="marks"></div></div>
+        <div class="pic" id="pic-r"><canvas></canvas><div class="marks"></div></div>
+        <div id="fx" aria-hidden="true"></div>
+      </main>
+      <div id="result" hidden aria-live="polite"></div>
+      <aside id="side" aria-label="Players">
+        <section id="scores"></section>
+        <section id="cheer"><div id="reacts"></div></section>
+      </aside>
+      <div id="overlay" hidden></div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/8cf4083bb5b55ae7.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script type="module" src="./assets/7218cd675b314e3b.js"></script>
+  </body>
+</html>

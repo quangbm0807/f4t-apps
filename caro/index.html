@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Caro</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/85492ff928bb128f.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Seconds left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+      <main id="stage">
+        <div id="board-wrap">
+          <div id="board" role="grid" aria-label="Board"></div>
+          <div id="fx" aria-hidden="true"></div>
+        </div>
+        <div id="under">
+          <span id="movecount"></span>
+        </div>
+        <div id="result" hidden aria-live="polite"></div>
+        <div id="overlay" hidden></div>
+      </main>
+      <aside id="side" aria-label="Players">
+        <section id="rate" hidden></section>
+        <section id="duel" hidden></section>
+        <section id="actions"></section>
+        <section id="pred" hidden></section>
+        <section id="cheer">
+          <h2 id="react-h"></h2>
+          <div id="reacts"></div>
+        </section>
+        <section id="line"></section>
+        <section id="scores"></section>
+      </aside>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/6ef9f3e8aea2ceca.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/7cc730037bd19d1b.js"></script>
+<script type="module" src="./assets/5fb832230aa56962.js"></script>
+  </body>
+</html>

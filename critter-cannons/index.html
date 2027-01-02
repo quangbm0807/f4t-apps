@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Critter Cannons</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="./assets/c8839e22c8ef620a.css">
+<script defer src="../shared/9850e82d3921eed3.js"></script>
+</head>
+<body>
+<canvas id="arena" aria-label="Critter Cannons"></canvas>
+<div id="tags"></div>
+<header><strong>Critter Cannons</strong><button id="menu">☰</button><button id="sound"></button><button id="language">EN</button><button id="help">?</button></header>
+<button id="update" hidden></button>
+<main id="lobby">
+ <div class="wrap">
+  <div class="panel squad">
+   <div id="account"></div>
+   <div id="seats"></div>
+   <div class="row" id="tools"></div>
+  </div>
+  <div class="panel settings">
+   <div id="settings"></div>
+   <button id="map"></button>
+   <button id="start" class="hot"></button>
+  </div>
+ </div>
+</main>
+<section id="game" hidden>
+ <div id="head"></div>
+ <div id="banner"><div id="boss"></div><span id="turn"></span><span id="wind"></span></div>
+ <div id="move"><button id="left">◀</button><b id="distance"></b><button id="right">▶</button></div>
+ <div id="controls">
+  <div id="ammo"></div>
+  <div id="tune"></div><button id="fire" class="hot"></button>
+ </div>
+</section>
+<dialog id="dialog"><div class="title"><b id="heading"></b><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="./assets/17d4ddaa2babfc70.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+<script src="./assets/24bd1fd76285fc6a.js"></script>
+<script type="module" src="./assets/1b51d063adbbb495.js"></script>
+</body></html>

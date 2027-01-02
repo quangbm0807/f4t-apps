@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pixel">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sketch &amp; Guess</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/e99182c59fed35f3.css">
+    <script defer src="../shared/9850e82d3921eed3.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="round"></div>
+        <div id="word"></div>
+        <div class="top-right">
+          <button id="gallery-btn" type="button" hidden>Gallery 0</button>
+          <button id="watch-btn" type="button">Watch</button>
+          <button id="sound-btn" type="button">🎵</button>
+          <button id="lang-btn" type="button">EN</button>
+          <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+          <div id="timer" hidden aria-label="Time left">
+            <svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true"><circle class="trk" cx="23" cy="23" r="19" /><circle class="arc" cx="23" cy="23" r="19" /></svg>
+            <span></span>
+            <i class="bar" aria-hidden="true"><b></b></i>
+          </div>
+        </div>
+      </header>
+      <aside id="players" aria-label="Players"></aside>
+      <main id="stage">
+        <div id="board">
+          <canvas id="base"></canvas>
+          <canvas id="live"></canvas>
+        </div>
+        <div id="overlay" hidden></div>
+      </main>
+      <div id="tools" hidden></div>
+      <section id="chat" aria-label="Chat">
+        <div id="log" aria-live="polite"></div>
+        <div id="guess-form">
+          <input id="guess" maxlength="80" autocomplete="off" placeholder="Type your guess…" />
+          <button id="send" type="button">Send</button>
+        </div>
+      </section>
+    </div>
+    <div id="gallery" hidden></div>
+    <script src="./assets/0f899bac5a911098.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/81694120cc399600.js"></script>
+<script type="module" src="./assets/e9804996d869fb16.js"></script>
+  </body>
+</html>

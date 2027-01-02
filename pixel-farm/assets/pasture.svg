@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 164">
+  <view id="west" viewBox="0 54 300 110"/>
+  <view id="east" viewBox="0 54 300 110"/>
+  <style>
+    :is(#west,#east):target ~ #skyline { transform:translateY(54px) }
+    #west:target ~ #sun, #east:target ~ #mill { display:none }
+    #west:target ~ #mill { transform:translate(66px,83px) scale(.64) }
+    #east:target ~ #sun { transform:translateY(24px) scale(.7); transform-origin:219px 55px }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff8e6"/><stop offset="1" stop-color="#a0dbe9"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M-3 0L-2-29H2L4 0" fill="#9a693c"/>
+      <g fill="#569d52"><circle cx="-8" cy="-24" r="12"/><circle cx="9" cy="-24" r="12"/></g>
+      <circle cy="-32" r="15" fill="#77bb54"/><circle cx="-4" cy="-39" r="8" fill="#add865"/>
+    </g>
+    <path id="flower" d="M0 0v-8m-4 4h8" stroke-linecap="round" stroke-width="4"/>
+    <path id="blade" d="M0 0v-36h-8v23Z" fill="#fffdef" stroke="#c29158" stroke-width="1.5"/>
+  </defs>
+  <path id="skyline" fill="url(#sky)" d="M0 0h300v147H0z"/>
+  <circle id="sun" cx="219" cy="55" r="23" fill="#ffdf84"/>
+  <path fill="#fffdf2" d="M80 47q0-10 12-9a15 15 0 0 1 29 2q14-3 15 7zm152 19q1-9 12-8a13 13 0 0 1 24 0q14-3 15 8z"/>
+  <path fill="#b0d57b" d="M0 90Q67 51 162 98Q239 56 300 81V152H0Z"/>
+  <path fill="#91bf61" d="M0 94Q45 79 136 107Q241 68 300 101V153H0Z"/>
+  <g id="mill" transform="translate(64 61)">
+    <path d="M-12 0H12L19 48H-19Z" fill="#fff0c6"/>
+    <path d="M-18 0L0-20L18 0Z" fill="#e26d53"/>
+    <path d="M-5 48V36a5 5 0 0 1 10 0v12" fill="#98573f"/>
+    <g transform="rotate(32)"><use href="#blade"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/></g>
+    <circle r="5" fill="#ae6441"/>
+  </g>
+  <use href="#tree" x="23" y="115"/><use href="#tree" x="265" y="111"/><use href="#tree" x="299" y="100"/>
+  <path d="M0 115Q68 93 145 116T300 103V164H0Z" fill="#bedf75"/>
+  <path d="M0 122l91 8m124-5 85-10M9 114v21m25-20v22m25-19v21m25-19v21m139-26v21m25-24v21m25-24v21m24-24v21" fill="none" stroke="#ffedc4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M0 131Q104 156 300 125V164H0Z" fill="#8bc35d"/>
+  <g stroke="#fff7db"><use href="#flower" x="25" y="150"/><use href="#flower" x="67" y="157"/><use href="#flower" x="246" y="146"/></g>
+  <g stroke="#ffcf59"><use href="#flower" x="44" y="144"/><use href="#flower" x="264" y="151"/><use href="#flower" x="284" y="141"/></g>
+</svg>

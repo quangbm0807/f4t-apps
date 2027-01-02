@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Hook Havoc</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/87ccada5a824f321.css">
+  </head>
+  <body>
+    <div id="scene">
+      <div id="stage">
+        <header>
+          <div id="logo">⛏ <b>Hook Havoc</b></div>
+          <div id="phase" class="chip"></div>
+          <div id="scores"></div>
+          <div id="hbtns">
+            <button class="hb" id="sound-btn" type="button">♪</button>
+            <button class="hb" id="lang-btn" type="button"></button>
+            <button class="hb" id="news-btn" type="button">v</button>
+            <button class="hb" id="help-btn" type="button" aria-label="How to play">?</button>
+          </div>
+        </header>
+        <div id="minebox">
+          <canvas id="mine" tabindex="0" aria-label="The mine"></canvas>
+          <div id="tags" aria-hidden="true"></div>
+          <div id="feed" aria-live="polite"></div>
+          <div id="timer" class="num" hidden></div>
+          <div id="count" hidden></div>
+        </div>
+        <div id="lobbybox" hidden></div>
+        <footer id="foot" hidden>
+          <button class="btn drop" id="b-drop" type="button"><b></b><small></small></button>
+          <button class="btn tnt" id="b-tnt" type="button"><b></b><small></small></button>
+          <div id="buffs"></div>
+          <div id="hint"></div>
+        </footer>
+        <div id="queue" hidden></div>
+        <div id="shop" hidden></div>
+        <div id="overlay" hidden></div>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/2ae764bdcbbeaa6b.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/02fcb00c3bfd2fea.js"></script>
+<script type="module" src="./assets/3352ffccf1e966e6.js"></script>
+  </body>
+</html>

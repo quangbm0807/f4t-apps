@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Moonbase Mole</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/cb4e06ed73ca5b97.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Time left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+      <main id="stage">
+        <canvas id="view" tabindex="0" aria-label="Moon base"></canvas>
+        <div id="tags" aria-hidden="true"></div>
+        <div id="flash" aria-hidden="true"></div>
+        <div id="hud">
+          <div id="tasklist" hidden></div>
+          <div id="lobbybox" hidden></div>
+          <div id="roomchip" hidden></div>
+          <div id="watchbar" hidden></div>
+          <div id="sabbar" hidden></div>
+          <div id="coach" hidden role="status"></div>
+          <div id="acts">
+            <button id="b-map" class="act" type="button" data-key="M" hidden><span class="ic">🗺</span><b></b></button>
+            <button id="b-sab" class="act red" type="button" hidden><span class="ic">⚡</span><b></b></button>
+            <button id="b-kill" class="act red" type="button" data-key="Q" hidden><span class="ic">✖</span><b></b></button>
+            <button id="b-report" class="act orange" type="button" data-key="R" hidden><span class="ic">📢</span><b></b></button>
+            <button id="b-use" class="act big" type="button" data-key="E" hidden><span class="ic">✋</span><b></b></button>
+          </div>
+        </div>
+        <div id="joy" hidden><i></i></div>
+        <div id="task" hidden></div>
+        <div id="minimap" hidden><canvas></canvas><p class="mm-legend"></p></div>
+        <div id="splash" hidden></div>
+        <div id="overlay" hidden></div>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/1258ba9d0ef3b1fc.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/a018e60b64328c1e.js"></script>
+<script type="module" src="./assets/9f71d9e6048a7f26.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Heart Parade</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="preload" as="image" href="./assets/campus.png" />
+    <link rel="stylesheet" href="./assets/35d4a6856d3012d0.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Time left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <button id="sound-btn" type="button">🎵</button>
+        <button id="lang-btn" type="button"></button>
+        <button id="news-btn" type="button">v</button>
+        <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+      </header>
+      <main id="stage">
+        <div id="arena">
+          <canvas id="view" tabindex="0" aria-label="School hallway"></canvas>
+          <div id="tags" aria-hidden="true"></div>
+          <div id="count" hidden></div>
+          <div id="hud">
+            <div id="controls" hidden>
+              <span><kbd>← →</kbd> <b id="walk"></b></span>
+              <span><kbd>↑ ↓</kbd> <b id="climb"></b></span>
+              <span id="drag"></span>
+            </div>
+            <div id="lobbybox" hidden></div>
+            <div id="stairs" hidden>
+              <button id="up-btn" type="button" hidden><span class="ic">⬆</span><span></span></button>
+              <button id="down-btn" type="button" hidden><span class="ic">⬇</span><span></span></button>
+            </div>
+            <div id="watchbar" hidden></div>
+            <div id="duel" hidden></div>
+            <button id="heart" type="button" hidden><span class="ic" aria-hidden="true"></span><b>Space</b></button>
+          </div>
+          <div id="joy" hidden><i></i></div>
+        </div>
+        <aside id="side">
+          <div id="mystats" hidden></div>
+          <div id="board"></div>
+        </aside>
+        <div id="overlay" hidden></div>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/cd49b62e9f5b8083.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/b153ce4358be1781.js"></script>
+<script type="module" src="./assets/2aed6fcaa7ff0230.js"></script>
+  </body>
+</html>

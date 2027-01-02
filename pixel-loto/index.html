@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Pixel Lô Tô</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/85c2903226d5a977.css">
+  </head>
+  <body>
+    <div id="scene">
+      <div id="stage">
+        <div id="petals" aria-hidden="true"></div>
+        <div id="wire" aria-hidden="true"></div>
+        <div class="lan" id="lan1" aria-hidden="true"></div>
+        <div class="lan" id="lan2" aria-hidden="true"></div>
+        <div class="lan" id="lan3" aria-hidden="true"></div>
+        <div id="logo"></div>
+        <div id="round" hidden></div>
+        <div id="hud-top">
+          <button class="pbtn" id="sound-btn" type="button">🎵</button>
+          <button class="pbtn" id="lang-btn" type="button"></button>
+          <button class="pbtn" id="news-btn" type="button">v</button>
+          <button class="pbtn" id="help-btn" type="button" aria-label="How to play">?</button>
+          <button class="pbtn" id="opts-btn" type="button" aria-label="Settings">⚙</button>
+        </div>
+        <div class="box" id="caller">
+          <div class="ptitle" id="call-t"></div>
+          <div id="ball"><b>?</b><canvas id="cage" width="64" height="64"></canvas></div>
+          <div id="rao"></div>
+          <div id="callbar"></div>
+          <div id="hist"></div>
+          <div id="board90"></div>
+          <div id="prog"></div>
+        </div>
+        <div id="tabs"></div>
+        <div id="ticket"></div>
+        <div id="status" aria-live="polite"></div>
+        <button id="kinh" type="button" hidden><span>KINH!</span></button>
+        <div id="kinh-sub" hidden></div>
+        <div class="box" id="players">
+          <div class="ptitle" id="pl-t"></div>
+          <div id="plist"></div>
+        </div>
+        <div class="box" id="opts"></div>
+        <button id="opts-close" type="button" aria-label="Close">✕</button>
+        <div id="blossom" aria-hidden="true"></div>
+        <div id="dim" hidden></div>
+        <div id="win" hidden></div>
+      </div>
+    </div>
+    <div class="modal" id="lobby" hidden><div class="panel"></div></div>
+    <div class="modal" id="help" hidden><div class="panel"></div></div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/e8e767816b13fc5c.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/7c0f1baca3f00803.js"></script>
+<script type="module" src="./assets/e3d0113d9abe5a1f.js"></script>
+  </body>
+</html>

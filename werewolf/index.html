@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Werewolf</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./assets/6ac44fa5858f1dea.css">
+    <script defer src="../shared/9850e82d3921eed3.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div id="phase"></div>
+        <div id="headline"></div>
+        <div id="timer" hidden aria-label="Seconds left">
+          <span></span>
+          <i class="bar" aria-hidden="true"><b></b></i>
+        </div>
+        <div id="tools">
+          <button id="log-btn" aria-controls="side" aria-expanded="false" type="button">Log</button>
+          <button id="lang-btn" type="button">EN</button>
+          <button id="more-btn" aria-expanded="false" aria-controls="extra-tools" type="button">•••</button>
+          <div id="extra-tools">
+            <button id="music-btn" type="button">🎵</button>
+            <button id="voice-btn" type="button" title="Narrator voice" aria-label="Narrator voice" aria-pressed="true">🔊</button>
+            <button id="news-btn" type="button">v</button>
+          </div>
+          <button id="help-btn" type="button" title="How to play" aria-label="How to play">?</button>
+        </div>
+      </header>
+      <nav id="lobby-nav" class="seg">
+        <button id="deck-tab" type="button" class="seg-btn" aria-pressed="true" aria-controls="overlay"></button>
+        <button id="players-tab" type="button" class="seg-btn" aria-pressed="false" aria-controls="seats"></button>
+      </nav>
+      <main id="table">
+        <div id="roster-title"></div>
+        <div id="recap" hidden aria-label="Latest news"></div>
+        <div id="spot" hidden aria-live="polite"></div>
+        <div id="seats" aria-label="Players"></div>
+        <div id="overlay" hidden></div>
+      </main>
+      <aside id="side" aria-label="Game log">
+        <section id="compo" hidden aria-label="Roles in this game"></section>
+        <section id="pack" hidden>
+          <h2>🐺 Pack chat</h2>
+          <div id="pack-log" aria-live="polite"></div>
+        </section>
+        <h2>Log</h2>
+        <div id="log" aria-live="polite"></div>
+      </aside>
+      <footer id="mybar">
+        <div id="myword"></div>
+        <div id="action"></div>
+        <div id="launch"></div>
+      </footer>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="./assets/af6fdebec3ef89cb.js"></script>
+<script src="../shared/a093499e11c5a7b8.js"></script>
+    <script src="./assets/81694120cc399600.js"></script>
+<script type="module" src="./assets/ac189d3d5c251ec5.js"></script>
+  </body>
+</html>
